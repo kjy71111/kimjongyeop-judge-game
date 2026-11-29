@@ -56,7 +56,7 @@ export function RevealScreen({ data, index, choice, onNext }: Props) {
       </div>
 
       <section
-        className="animate-rise mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-2xl bg-cream-50 px-4 py-5 text-ink-900 shadow-[0_22px_50px_-28px_rgba(0,0,0,0.9)]"
+        className="animate-rise mt-5 grid grid-cols-[1fr_auto_1fr] items-start gap-2 rounded-2xl bg-cream-50 px-4 py-5 text-ink-900 shadow-[0_22px_50px_-28px_rgba(0,0,0,0.9)]"
         style={{ animationDelay: '60ms' }}
       >
         <div>
@@ -68,7 +68,7 @@ export function RevealScreen({ data, index, choice, onNext }: Props) {
           </div>
         </div>
 
-        <span aria-hidden className="text-[11px] font-semibold text-ink-400/60">
+        <span aria-hidden className="self-center pt-5 text-[11px] font-semibold text-ink-400/60">
           vs
         </span>
 

@@ -166,10 +166,25 @@ export function ResultScreen({ answers, onRestart }: Props) {
 
       <div className="animate-fade mt-6 space-y-2.5" style={{ animationDelay: '160ms' }}>
         <PrimaryButton onClick={share}>
-          <span aria-hidden>🔗</span> 내 결과 공유하기
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            className="h-[15px] w-[15px]"
+            aria-hidden
+          >
+            <path d="M10.5 13.5a4.5 4.5 0 0 0 6.36 0l2.12-2.12a4.5 4.5 0 0 0-6.36-6.36l-1.1 1.1" />
+            <path d="M13.5 10.5a4.5 4.5 0 0 0-6.36 0L5.02 12.6a4.5 4.5 0 0 0 6.36 6.36l1.1-1.1" />
+          </svg>{' '}
+          내 결과 공유하기
         </PrimaryButton>
         <GhostButton onClick={onRestart}>
-          <span aria-hidden>🔄</span> 다시 판결하기
+          <span aria-hidden className="text-[16px] leading-none">
+            ↻
+          </span>{' '}
+          다시 판결하기
         </GhostButton>
       </div>
 
