@@ -29,6 +29,15 @@
       f.style.height = (p.get('h') || '960') + 'px';
       const scale = p.get('scale');
       if (scale) f.style.transformOrigin = '0 0', (f.style.transform = 'scale(' + scale + ')');
+      f.addEventListener('load', () => {
+        try {
+          const doc = f.contentDocument;
+          const s = doc.createElement('style');
+          s.textContent =
+            'html{scrollbar-width:none}::-webkit-scrollbar{width:0;height:0}body{overscroll-behavior:none}';
+          doc.head.appendChild(s);
+        } catch (e) {}
+      });
     </script>
   </body>
 </html>
