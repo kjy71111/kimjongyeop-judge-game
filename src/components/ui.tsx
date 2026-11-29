@@ -1,7 +1,15 @@
 import type { ReactNode } from 'react';
 import type { Verdict } from '../data/cases';
 
-export function Shell({ children, bottomBar = false }: { children: ReactNode; bottomBar?: boolean }) {
+export function Shell({
+  children,
+  bottomBar = false,
+  wide = false,
+}: {
+  children: ReactNode;
+  bottomBar?: boolean;
+  wide?: boolean;
+}) {
   return (
     <div className="relative min-h-dvh bg-navy-950">
       <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
@@ -21,7 +29,8 @@ export function Shell({ children, bottomBar = false }: { children: ReactNode; bo
       </div>
       <main
         className={[
-          'relative mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pt-5 sm:max-w-lg sm:px-7 sm:pt-6',
+          'relative mx-auto flex min-h-dvh w-full flex-col px-4 pt-5 sm:px-7 sm:pt-6',
+          wide ? 'max-w-md sm:max-w-2xl lg:max-w-4xl' : 'max-w-md sm:max-w-lg',
           bottomBar
             ? 'pb-[calc(7.5rem+env(safe-area-inset-bottom))] sm:pb-7'
             : 'pb-[calc(1.75rem+env(safe-area-inset-bottom))]',

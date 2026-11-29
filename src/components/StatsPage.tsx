@@ -87,7 +87,7 @@ export function StatsPage() {
   const totalCaseAttempts = stats?.answersTotal ?? 0;
 
   return (
-    <Shell>
+    <Shell wide>
       <header className="flex items-center justify-between gap-2">
         <Kicker>Live Stats</Kicker>
         <button
@@ -131,7 +131,7 @@ export function StatsPage() {
 
       {stats && (
         <>
-          <section className="animate-rise mt-5 grid grid-cols-2 gap-2.5" aria-label="요약 지표">
+          <section className="animate-rise mt-5 grid grid-cols-2 gap-2.5 lg:grid-cols-4" aria-label="요약 지표">
             <Kpi label="총 접속" value={count(stats.totalVisits)} unit="회" hint="시작 화면이 열린 횟수" accent />
             <Kpi label="오늘 접속" value={count(stats.todayVisits)} unit="회" hint="한국 시간 기준 오늘" />
             <Kpi label="끝까지 푼 사람" value={count(stats.completedRuns)} unit="명" hint={`총 풀이 ${count(totalCaseAttempts)}건`} />
@@ -152,7 +152,7 @@ export function StatsPage() {
               <span className="text-[10.5px] text-cream-200/35">정답률 · 유죄/무죄 선택</span>
             </h2>
 
-            <ul className="space-y-2.5">
+            <ul className="grid gap-2.5 lg:grid-cols-2 lg:items-start">
               {CASES.map((c) => {
                 const s = stats.cases.find((x) => x.caseId === c.id) ?? null;
                 const attempts = s?.attempts ?? 0;

@@ -16,7 +16,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
 OUT = os.path.abspath(os.path.join(ROOT, "..", "judge-game-shots", "v2"))
 PORT = 4173
-BASE = f"http://127.0.0.1:{PORT}/"
+# BASE 환경변수를 주면 그 주소(예: 실제 배포 URL)를 찍습니다.
+BASE = os.environ.get("BASE", f"http://127.0.0.1:{PORT}/")
+USE_LOCAL = "/127.0.0.1" in BASE or "localhost" in BASE
 
 os.makedirs(OUT, exist_ok=True)
 
@@ -50,12 +52,14 @@ def sticky_check(page, tag):
 
 
 def run():
-    srv = subprocess.Popen(
-        [sys.executable, "-m", "http.server", str(PORT), "--directory", DIST, "--bind", "127.0.0.1"],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
-    time.sleep(1.5)
+    srv = None
+    if USE_LOCAL:
+        srv = subprocess.Popen(
+            [sys.executable, "-m", "http.server", str(PORT), "--directory", DIST, "--bind", "127.0.0.1"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        time.sleep(1.5)
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
@@ -117,7 +121,8 @@ def run():
                 ctx.close()
             browser.close()
     finally:
-        srv.terminate()
+        if srv is not None:
+            srv.terminate()
 
 
 if __name__ == "__main__":
