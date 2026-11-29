@@ -22,7 +22,7 @@ export function StartScreen({ onStart, best }: Props) {
         </span>
       </header>
 
-      <div className="flex flex-1 flex-col justify-center py-6">
+      <div className="flex flex-1 flex-col justify-center py-4">
         <div className="animate-rise">
           <div className="mb-7 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-gold-500/30 bg-gold-500/10 text-[26px] shadow-[0_0_40px_-12px_rgba(201,162,39,0.7)]">
             <span aria-hidden>⚖️</span>
@@ -46,7 +46,7 @@ export function StartScreen({ onStart, best }: Props) {
         </div>
 
         <div
-          className="animate-rise mt-7 rounded-3xl border border-white/10 bg-white/[0.045] p-5 backdrop-blur-sm sm:p-6"
+          className="animate-rise mt-6 rounded-3xl border border-white/10 bg-white/[0.045] p-5 backdrop-blur-sm sm:p-6"
           style={{ animationDelay: '80ms' }}
         >
           <p className="text-[14.5px] leading-[1.75] text-cream-100">

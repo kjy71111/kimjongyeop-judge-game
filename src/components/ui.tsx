@@ -19,7 +19,7 @@ export function Shell({ children }: { children: ReactNode }) {
         />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" />
       </div>
-      <main className="relative mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pb-9 pt-6 sm:max-w-lg sm:px-7">
+      <main className="relative mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pb-7 pt-6 sm:max-w-lg sm:px-7">
         {children}
       </main>
     </div>
