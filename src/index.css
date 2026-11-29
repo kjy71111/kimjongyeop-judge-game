@@ -1,11 +1,19 @@
 @import 'tailwindcss';
 
+/* 제목용 명조 — 앱에서 쓰는 글자만 담은 경량 서브셋(자체 호스팅) */
+@font-face {
+  font-family: 'Judge Serif';
+  src: url('/fonts/NotoSerifKR-Bold.subset.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --font-sans:
-    'Pretendard Variable', Pretendard, 'Noto Sans KR', -apple-system,
-    BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui,
-    sans-serif;
-  --font-serif: 'Noto Serif KR', 'Nanum Myeongjo', 'Apple SD Gothic Neo', serif;
+    -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic',
+    'Noto Sans KR', system-ui, sans-serif;
+  --font-serif: 'Judge Serif', 'Noto Serif KR', 'Nanum Myeongjo', serif;
 
   --color-navy-950: #080e1c;
   --color-navy-900: #0b1220;

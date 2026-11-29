@@ -7,21 +7,16 @@ export function Shell({ children }: { children: ReactNode }) {
       <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute -top-40 left-1/2 h-[440px] w-[440px] -translate-x-1/2 rounded-full bg-gold-500/[0.13] blur-[110px]" />
         <div className="absolute -bottom-32 -right-24 h-[320px] w-[320px] rounded-full bg-innocent-500/25 blur-[100px]" />
-        <svg
-          viewBox="0 0 200 200"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          className="absolute left-1/2 top-[36%] h-[600px] w-[600px] -translate-x-1/2 text-gold-200 opacity-[0.045]"
-        >
-          <path d="M100 26v146" />
-          <path d="M66 172h68" />
-          <path d="M38 54h124" />
-          <circle cx="100" cy="26" r="6" />
-          <path d="M38 54 22 92M38 54 54 92M22 92q16 17 32 0" />
-          <path d="M162 54 146 92M162 54 178 92M146 92q16 17 32 0" />
-        </svg>
+        <div
+          className="absolute inset-x-0 top-0 h-[420px] opacity-[0.35]"
+          style={{
+            backgroundImage:
+              'radial-gradient(rgba(233,223,202,0.16) 1px, transparent 1px)',
+            backgroundSize: '22px 22px',
+            maskImage: 'linear-gradient(to bottom, black, transparent)',
+            WebkitMaskImage: 'linear-gradient(to bottom, black, transparent)',
+          }}
+        />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" />
       </div>
       <main className="relative mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pb-9 pt-6 sm:max-w-lg sm:px-7">
