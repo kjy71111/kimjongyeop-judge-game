@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>layout preview</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #23262e;
+      }
+      #stage {
+        display: block;
+      }
+      iframe {
+        display: block;
+        border: 0;
+        background: #080e1c;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage"><iframe id="f" src="./" title="preview"></iframe></div>
+    <script>
+      const p = new URLSearchParams(location.search);
+      const f = document.getElementById('f');
+      f.style.width = (p.get('w') || '390') + 'px';
+      f.style.height = (p.get('h') || '960') + 'px';
+      const scale = p.get('scale');
+      if (scale) f.style.transformOrigin = '0 0', (f.style.transform = 'scale(' + scale + ')');
+      f.addEventListener('load', () => {
+        try {
+          const doc = f.contentDocument;
+          const s = doc.createElement('style');
+          s.textContent =
+            'html{scrollbar-width:none}::-webkit-scrollbar{width:0;height:0}body{overscroll-behavior:none}';
+          doc.head.appendChild(s);
+        } catch (e) {}
+      });
+    </script>
+  </body>
+</html>
