@@ -15,6 +15,7 @@
 - 저장소: Supabase 프로젝트 `sbkfiappobdgjzbtbecb` 의 `judge_game_*` 테이블 + RPC
   - 테이블·함수 만들기: `supabase-setup.sql` (대시보드 SQL Editor 에 실행, 재실행 안전)
   - 조회 함수만 다시 만들 때: `supabase-setup-2-stats.sql`
+  - 검증용 기록을 0으로 초기화할 때: `supabase-reset-test-data.sql` (되돌릴 수 없음 — 공개 직전에만)
   - 개인정보(이름·IP·쿠키·회원정보)는 저장하지 않고, 정답 여부는 서버 정답표로 계산합니다.
 - 접속은 브라우저 세션당 1회로 셉니다(`sessionStorage`).
 - 공개 키는 `src/lib/stats.ts` 에 기본값으로 들어 있고, `VITE_SUPABASE_URL`·`VITE_SUPABASE_ANON_KEY`
