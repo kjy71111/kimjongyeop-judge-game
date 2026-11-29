@@ -43,7 +43,7 @@ export function RoundScreen({ data, index, onVerdict }: Props) {
 
       <section
         aria-label="사건 개요"
-        className="animate-rise mt-5 rounded-2xl bg-cream-100 p-5 text-ink-900 shadow-[0_22px_50px_-28px_rgba(0,0,0,0.9)] ring-1 ring-black/5"
+        className="animate-rise mt-4 rounded-2xl bg-cream-100 p-4.5 text-ink-900 shadow-[0_22px_50px_-28px_rgba(0,0,0,0.9)] ring-1 ring-black/5 sm:p-5"
         style={{ animationDelay: '60ms' }}
       >
         <div className="mb-3 flex items-center justify-between border-b border-ink-900/10 pb-2.5">
@@ -52,9 +52,9 @@ export function RoundScreen({ data, index, onVerdict }: Props) {
           </span>
           <span className="text-[10.5px] font-medium text-ink-400">사건 기록 제{index + 1}호</span>
         </div>
-        <div className="space-y-2.5">
+        <div className="space-y-2">
           {data.story.map((line, i) => (
-            <p key={i} className="text-[13.5px] leading-[1.72] text-ink-700">
+            <p key={i} className="text-[13.5px] leading-[1.68] text-ink-700">
               {line}
             </p>
           ))}
@@ -62,10 +62,10 @@ export function RoundScreen({ data, index, onVerdict }: Props) {
       </section>
 
       <div
-        className="animate-rise mt-4 grid gap-3 sm:grid-cols-2"
+        className="animate-rise mt-3.5 grid gap-2.5 sm:grid-cols-2"
         style={{ animationDelay: '120ms' }}
       >
-        <section className="rounded-2xl border border-guilty-500/30 bg-guilty-500/[0.09] p-4">
+        <section className="rounded-2xl border border-guilty-500/30 bg-guilty-500/[0.09] p-3.5">
           <h2 className="mb-1.5 flex items-center gap-1.5 text-[11.5px] font-bold tracking-wide text-[#e79aa8]">
             <span
               aria-hidden
@@ -78,7 +78,7 @@ export function RoundScreen({ data, index, onVerdict }: Props) {
           <p className="text-[12.8px] leading-[1.68] text-cream-100/85">{data.prosecution}</p>
         </section>
 
-        <section className="rounded-2xl border border-innocent-500/40 bg-innocent-500/[0.12] p-4">
+        <section className="rounded-2xl border border-innocent-500/40 bg-innocent-500/[0.12] p-3.5">
           <h2 className="mb-1.5 flex items-center gap-1.5 text-[11.5px] font-bold tracking-wide text-[#8fc3d4]">
             <span
               aria-hidden
@@ -93,7 +93,7 @@ export function RoundScreen({ data, index, onVerdict }: Props) {
       </div>
 
       <p
-        className="animate-rise mt-4 flex gap-2 rounded-xl border border-dashed border-gold-500/25 bg-gold-500/[0.06] px-3.5 py-3 text-[12.5px] leading-relaxed text-gold-200/85"
+        className="animate-rise mt-3.5 flex gap-2 rounded-xl border border-dashed border-gold-500/25 bg-gold-500/[0.06] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-gold-200/85"
         style={{ animationDelay: '160ms' }}
       >
         <span aria-hidden className="shrink-0">
@@ -104,7 +104,7 @@ export function RoundScreen({ data, index, onVerdict }: Props) {
         </span>
       </p>
 
-      <div className="mt-auto pt-7">
+      <div className="mt-auto pt-5">
         <div className="animate-rise grid gap-2.5" style={{ animationDelay: '200ms' }}>
           <button
             type="button"
