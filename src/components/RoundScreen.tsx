@@ -12,13 +12,13 @@ export function RoundScreen({ data, index, onVerdict }: Props) {
   const progress = ((index + 1) / TOTAL) * 100;
 
   return (
-    <Shell>
+    <Shell bottomBar>
       <header>
-        <div className="flex items-end justify-between">
+        <div className="flex items-end justify-between gap-2">
           <Kicker>
             사건 {index + 1} / {TOTAL}
           </Kicker>
-          <span className="rounded-full border border-gold-500/25 bg-gold-500/10 px-2.5 py-1 text-[10.5px] font-medium text-gold-300">
+          <span className="shrink-0 rounded-full border border-gold-500/25 bg-gold-500/10 px-2.5 py-1 text-[10.5px] font-medium text-gold-300">
             {data.tag}
           </span>
         </div>
@@ -35,18 +35,18 @@ export function RoundScreen({ data, index, onVerdict }: Props) {
         </div>
       </header>
 
-      <div key={data.id} className="animate-rise mt-6">
-        <h1 className="font-serif text-[23px] leading-[1.42] font-bold tracking-[-0.01em] text-cream-50">
+      <div key={data.id} className="animate-rise mt-5 sm:mt-6">
+        <h1 className="font-serif text-[20.5px] leading-[1.4] font-bold tracking-[-0.01em] text-cream-50 sm:text-[23px] sm:leading-[1.42]">
           {data.title}
         </h1>
       </div>
 
       <section
         aria-label="사건 개요"
-        className="animate-rise mt-4 rounded-2xl bg-cream-100 p-4.5 text-ink-900 shadow-[0_22px_50px_-28px_rgba(0,0,0,0.9)] ring-1 ring-black/5 sm:p-5"
+        className="animate-rise mt-3.5 rounded-2xl bg-cream-100 p-4 text-ink-900 shadow-[0_22px_50px_-28px_rgba(0,0,0,0.9)] ring-1 ring-black/5 sm:mt-4 sm:p-5"
         style={{ animationDelay: '60ms' }}
       >
-        <div className="mb-3 flex items-center justify-between border-b border-ink-900/10 pb-2.5">
+        <div className="mb-2.5 flex items-center justify-between border-b border-ink-900/10 pb-2.5 sm:mb-3">
           <span className="text-[10.5px] font-semibold tracking-[0.16em] text-ink-400 uppercase">
             Case File
           </span>
@@ -54,7 +54,10 @@ export function RoundScreen({ data, index, onVerdict }: Props) {
         </div>
         <div className="space-y-2">
           {data.story.map((line, i) => (
-            <p key={i} className="text-[13.5px] leading-[1.68] text-ink-700">
+            <p
+              key={i}
+              className="text-[13px] leading-[1.62] text-ink-700 sm:text-[13.5px] sm:leading-[1.68]"
+            >
               {line}
             </p>
           ))}
@@ -62,7 +65,7 @@ export function RoundScreen({ data, index, onVerdict }: Props) {
       </section>
 
       <div
-        className="animate-rise mt-3.5 grid gap-2.5 sm:grid-cols-2"
+        className="animate-rise mt-3 grid gap-2.5 sm:mt-3.5 sm:grid-cols-2"
         style={{ animationDelay: '120ms' }}
       >
         <section className="rounded-2xl border border-guilty-500/30 bg-guilty-500/[0.09] p-3.5">
@@ -75,7 +78,9 @@ export function RoundScreen({ data, index, onVerdict }: Props) {
             </span>
             검사 측 주장
           </h2>
-          <p className="text-[12.8px] leading-[1.68] text-cream-100/85">{data.prosecution}</p>
+          <p className="text-[12.5px] leading-[1.62] text-cream-100/85 sm:text-[12.8px] sm:leading-[1.68]">
+            {data.prosecution}
+          </p>
         </section>
 
         <section className="rounded-2xl border border-innocent-500/40 bg-innocent-500/[0.12] p-3.5">
@@ -88,12 +93,14 @@ export function RoundScreen({ data, index, onVerdict }: Props) {
             </span>
             피고인 측 주장
           </h2>
-          <p className="text-[12.8px] leading-[1.68] text-cream-100/85">{data.defense}</p>
+          <p className="text-[12.5px] leading-[1.62] text-cream-100/85 sm:text-[12.8px] sm:leading-[1.68]">
+            {data.defense}
+          </p>
         </section>
       </div>
 
       <p
-        className="animate-rise mt-3.5 flex gap-2 rounded-xl border border-dashed border-gold-500/25 bg-gold-500/[0.06] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-gold-200/85"
+        className="animate-rise mt-3 flex gap-2 rounded-xl border border-dashed border-gold-500/25 bg-gold-500/[0.06] px-3.5 py-2.5 text-[12px] leading-relaxed text-gold-200/85 sm:mt-3.5 sm:text-[12.5px]"
         style={{ animationDelay: '160ms' }}
       >
         <span aria-hidden className="shrink-0">
@@ -104,54 +111,64 @@ export function RoundScreen({ data, index, onVerdict }: Props) {
         </span>
       </p>
 
-      <div className="mt-auto pt-5">
-        <div className="animate-rise grid gap-2.5" style={{ animationDelay: '200ms' }}>
-          <button
-            type="button"
-            onClick={() => onVerdict('guilty')}
-            className="group flex w-full items-center gap-3.5 rounded-2xl border border-guilty-500/40 bg-gradient-to-b from-guilty-500 to-guilty-600 px-5 py-4 text-left shadow-[0_16px_34px_-18px_rgba(168,50,72,0.9)] transition active:translate-y-[1px]"
-          >
-            <span aria-hidden className="text-[22px]">
-              ⚖️
-            </span>
-            <span className="flex-1">
-              <span className="block text-[17px] font-bold text-cream-50">유죄</span>
-              <span className="block text-[11.5px] text-cream-100/65">죄가 인정된다</span>
-            </span>
-            <span
-              aria-hidden
-              className="text-cream-100/50 transition group-hover:translate-x-0.5"
+      {/* 선고 버튼 — 휴대폰에서는 화면 하단 고정 바, PC에서는 카드 아래 */}
+      <div
+        className="animate-rise fixed inset-x-0 bottom-0 z-30 border-t border-white/12 bg-navy-950/93 px-4 pt-3 shadow-[0_-20px_44px_-24px_rgba(0,0,0,0.95)] backdrop-blur-md pb-[calc(0.9rem+env(safe-area-inset-bottom))] sm:static sm:z-auto sm:mt-auto sm:border-0 sm:bg-transparent sm:px-0 sm:pt-5 sm:pb-0 sm:shadow-none sm:backdrop-blur-none"
+        style={{ animationDelay: '200ms' }}
+      >
+        <div className="mx-auto w-full max-w-md sm:max-w-none">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-1">
+            <button
+              type="button"
+              onClick={() => onVerdict('guilty')}
+              className="group flex w-full items-center justify-center gap-2 rounded-2xl border border-guilty-500/40 bg-gradient-to-b from-guilty-500 to-guilty-600 px-3 py-3.5 text-center shadow-[0_16px_34px_-18px_rgba(168,50,72,0.9)] transition active:translate-y-[1px] sm:justify-start sm:gap-3.5 sm:px-5 sm:py-4 sm:text-left"
             >
-              →
-            </span>
-          </button>
+              <span aria-hidden className="text-[19px] sm:text-[22px]">
+                ⚖️
+              </span>
+              <span className="sm:flex-1">
+                <span className="block text-[16px] font-bold text-cream-50 sm:text-[17px]">유죄</span>
+                <span className="hidden text-[11.5px] text-cream-100/65 sm:block">
+                  죄가 인정된다
+                </span>
+              </span>
+              <span
+                aria-hidden
+                className="hidden text-cream-100/50 transition group-hover:translate-x-0.5 sm:block"
+              >
+                →
+              </span>
+            </button>
 
-          <button
-            type="button"
-            onClick={() => onVerdict('innocent')}
-            className="group flex w-full items-center gap-3.5 rounded-2xl border border-innocent-500/50 bg-gradient-to-b from-innocent-500 to-innocent-600 px-5 py-4 text-left shadow-[0_16px_34px_-18px_rgba(30,95,116,0.9)] transition active:translate-y-[1px]"
-          >
-            <span aria-hidden className="text-[22px]">
-              🕊️
-            </span>
-            <span className="flex-1">
-              <span className="block text-[17px] font-bold text-cream-50">무죄</span>
-              <span className="block text-[11.5px] text-cream-100/65">죄가 증명되지 않았다</span>
-            </span>
-            <span
-              aria-hidden
-              className="text-cream-100/50 transition group-hover:translate-x-0.5"
+            <button
+              type="button"
+              onClick={() => onVerdict('innocent')}
+              className="group flex w-full items-center justify-center gap-2 rounded-2xl border border-innocent-500/50 bg-gradient-to-b from-innocent-500 to-innocent-600 px-3 py-3.5 text-center shadow-[0_16px_34px_-18px_rgba(30,95,116,0.9)] transition active:translate-y-[1px] sm:justify-start sm:gap-3.5 sm:px-5 sm:py-4 sm:text-left"
             >
-              →
-            </span>
-          </button>
+              <span aria-hidden className="text-[19px] sm:text-[22px]">
+                🕊️
+              </span>
+              <span className="sm:flex-1">
+                <span className="block text-[16px] font-bold text-cream-50 sm:text-[17px]">무죄</span>
+                <span className="hidden text-[11.5px] text-cream-100/65 sm:block">
+                  죄가 증명되지 않았다
+                </span>
+              </span>
+              <span
+                aria-hidden
+                className="hidden text-cream-100/50 transition group-hover:translate-x-0.5 sm:block"
+              >
+                →
+              </span>
+            </button>
+          </div>
+
+          <p className="mt-2 text-center text-[10.5px] text-cream-200/40 sm:mt-3 sm:text-[11px]">
+            선고하면 실제 대법원 판결이 공개됩니다 ·{' '}
+            <span className="hidden sm:inline">키보드 1 · 2</span>
+            <span className="sm:hidden">정답은 없습니다</span>
+          </p>
         </div>
-
-        <p className="mt-3 text-center text-[11px] text-cream-200/40">
-          선고하면 실제 대법원 판결이 공개됩니다 ·{' '}
-          <span className="hidden sm:inline">키보드 1 · 2</span>
-          <span className="sm:hidden">정답은 없습니다</span>
-        </p>
       </div>
     </Shell>
   );

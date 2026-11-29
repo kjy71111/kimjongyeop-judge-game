@@ -3,7 +3,9 @@ import { StartScreen } from './components/StartScreen';
 import { RoundScreen } from './components/RoundScreen';
 import { RevealScreen } from './components/RevealScreen';
 import { ResultScreen } from './components/ResultScreen';
+import { StatsPage } from './components/StatsPage';
 import { CASES, type Verdict } from './data/cases';
+import { recordAnswer, recordRun, recordVisitOnce, type CaseStat } from './lib/stats';
 
 type Phase = 'start' | 'round' | 'reveal' | 'result';
 
@@ -28,11 +30,30 @@ function saveBest(value: number) {
   }
 }
 
+function useHashRoute(): string {
+  const [hash, setHash] = useState(() => window.location.hash);
+  useEffect(() => {
+    const onChange = () => setHash(window.location.hash);
+    window.addEventListener('hashchange', onChange);
+    return () => window.removeEventListener('hashchange', onChange);
+  }, []);
+  return hash;
+}
+
 export default function App() {
   const [phase, setPhase] = useState<Phase>('start');
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<(Verdict | undefined)[]>([]);
   const [best, setBest] = useState<number | null>(() => loadBest());
+  const [caseStats, setCaseStats] = useState<Record<number, CaseStat>>({});
+  const [pendingRun, setPendingRun] = useState<Promise<void> | null>(null);
+
+  const hash = useHashRoute();
+  const isStats = /^#\/?stats\b/.test(hash);
+
+  useEffect(() => {
+    if (!isStats) recordVisitOnce();
+  }, [isStats]);
 
   const scrollTop = () => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -41,6 +62,7 @@ export default function App() {
   const start = () => {
     setAnswers([]);
     setIndex(0);
+    setCaseStats({});
     setPhase('round');
     scrollTop();
   };
@@ -50,6 +72,10 @@ export default function App() {
       const next = [...prev];
       next[index] = choice;
       return next;
+    });
+    /* 집계 실패는 게임 진행에 영향이 없습니다 */
+    void recordAnswer(CASES[index].id, choice).then((stat) => {
+      if (stat) setCaseStats((prev) => ({ ...prev, [stat.caseId]: stat }));
     });
     setPhase('reveal');
     scrollTop();
@@ -62,6 +88,7 @@ export default function App() {
         saveBest(correct);
         setBest(correct);
       }
+      setPendingRun(recordRun(correct));
       setPhase('result');
     } else {
       setIndex(index + 1);
@@ -73,6 +100,7 @@ export default function App() {
   const restart = () => {
     setAnswers([]);
     setIndex(0);
+    setCaseStats({});
     setPhase('start');
     scrollTop();
   };
@@ -100,11 +128,13 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   });
 
+  if (isStats) return <StatsPage />;
+
   if (phase === 'start') return <StartScreen onStart={start} best={best} />;
 
   if (phase === 'result') {
     const finalAnswers = answers.filter((a): a is Verdict => a !== undefined);
-    return <ResultScreen answers={finalAnswers} onRestart={restart} />;
+    return <ResultScreen answers={finalAnswers} onRestart={restart} ready={pendingRun} />;
   }
 
   const current = CASES[index];
@@ -116,5 +146,13 @@ export default function App() {
   const choice = answers[index];
   if (!choice) return <RoundScreen key={current.id} data={current} index={index} onVerdict={verdict} />;
 
-  return <RevealScreen data={current} index={index} choice={choice} onNext={next} />;
+  return (
+    <RevealScreen
+      data={current}
+      index={index}
+      choice={choice}
+      stat={caseStats[current.id]}
+      onNext={next}
+    />
+  );
 }

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Verdict } from '../data/cases';
 
-export function Shell({ children }: { children: ReactNode }) {
+export function Shell({ children, bottomBar = false }: { children: ReactNode; bottomBar?: boolean }) {
   return (
     <div className="relative min-h-dvh bg-navy-950">
       <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
@@ -19,7 +19,14 @@ export function Shell({ children }: { children: ReactNode }) {
         />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" />
       </div>
-      <main className="relative mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pb-7 pt-6 sm:max-w-lg sm:px-7">
+      <main
+        className={[
+          'relative mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pt-5 sm:max-w-lg sm:px-7 sm:pt-6',
+          bottomBar
+            ? 'pb-[calc(7.5rem+env(safe-area-inset-bottom))] sm:pb-7'
+            : 'pb-[calc(1.75rem+env(safe-area-inset-bottom))]',
+        ].join(' ')}
+      >
         {children}
       </main>
     </div>
@@ -45,8 +52,10 @@ export function VerdictChip({
   return (
     <span
       className={[
-        'inline-flex items-center gap-1.5 rounded-full border font-semibold',
-        size === 'sm' ? 'px-2.5 py-1 text-[11px]' : 'px-4 py-2 text-sm',
+        'inline-flex items-center gap-1.5 rounded-full border font-semibold whitespace-nowrap',
+        size === 'sm'
+          ? 'px-2.5 py-1 text-[11px]'
+          : 'px-3 py-1.5 text-[13px] sm:px-4 sm:py-2 sm:text-sm',
         guilty
           ? 'border-guilty-500/35 bg-guilty-50 text-guilty-600'
           : 'border-innocent-500/30 bg-innocent-50 text-innocent-600',
@@ -55,6 +64,35 @@ export function VerdictChip({
       <span aria-hidden>{guilty ? '⚖️' : '🕊️'}</span>
       {guilty ? '유죄' : '무죄'}
     </span>
+  );
+}
+
+/** 정답(gold)–오답(rose) 두 칸 막대. correct 는 0~100. */
+export function SplitBar({ correct, className = '' }: { correct: number; className?: string }) {
+  const safe = Math.min(100, Math.max(0, correct));
+  return (
+    <div
+      className={['flex h-2 w-full overflow-hidden rounded-full bg-white/10', className].join(' ')}
+      role="img"
+      aria-label={`정답률 ${Math.round(safe)}%, 오답률 ${Math.round(100 - safe)}%`}
+    >
+      <span
+        className="block h-full rounded-full bg-gradient-to-r from-gold-500 to-gold-300 transition-[width] duration-700 ease-out"
+        style={{ width: `${safe}%` }}
+      />
+      <span className="block h-full flex-1 bg-guilty-500/45" />
+    </div>
+  );
+}
+
+/** 유죄(rose)–무죄(blue) 비율 막대. guilty 는 0~100. */
+export function VerdictBar({ guilty, className = '' }: { guilty: number; className?: string }) {
+  const safe = Math.min(100, Math.max(0, guilty));
+  return (
+    <div className={['flex h-1.5 w-full overflow-hidden rounded-full bg-white/10', className].join(' ')}>
+      <span className="block h-full bg-guilty-500/85" style={{ width: `${safe}%` }} />
+      <span className="block h-full flex-1 bg-innocent-500/85" />
+    </div>
   );
 }
 
