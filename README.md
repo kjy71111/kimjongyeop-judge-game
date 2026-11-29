@@ -1,32 +1,39 @@
-# React + TypeScript + Vite
+# ⚖️ 당신이 판사라면?
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+실제 대법원 **반전 판례 5선**을 읽고 유죄·무죄를 선고해 보는 3분 법정 체험 웹 게임입니다.
+내 판결이 대법원의 결론과 얼마나 일치하는지(대법원 싱크로율)와 나의 판사 유형을 확인할 수 있습니다.
 
-Currently, two official plugins are available:
+- 100% 클라이언트에서 동작하는 정적 웹 앱 (서버·DB 없음)
+- 모바일 최우선 설계 (390px 기준 한 손 조작), PC에서는 중앙 카드형 레이아웃
+- Vite + React 19 + TypeScript + Tailwind CSS v4
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 수록 판례
 
-## React Compiler
+| # | 사건 | 판례 | 대법원 결론 |
+|---|------|------|------------|
+| 1 | 빌린 폰을 자기 것처럼 중고 매장에 판매 (사기) | 대법원 2024. 2. 29. 선고 2023도18024 | 원심 무죄 → **유죄 취지 파기환송** |
+| 2 | 횟집에서 회칼 2자루를 들고 자해 시늉 (협박) | 대법원 2011. 1. 27. 선고 2010도14316 | 원심 무죄 → **유죄 취지 파기환송** |
+| 3 | 위법한 몸수색을 뿌리치다 머리를 잡아당김 (폭행) | 대법원 2021. 1. 28. 선고 2020도16556 | 2심 무죄 → **상고기각, 무죄 확정** |
+| 4 | 운전연수 중 수강생 허벅지를 때림 (강제추행) | 대법원 2024. 8. 1. 선고 2024도3061 | 원심 유죄 → **무죄 취지 파기환송** |
+| 5 | 성폭력 고소 전 합의금 5,000만 원 요구 (공갈) | 대법원 2024. 11. 14. 선고 2024도3794 | 원심 유죄 → **무죄 취지 파기환송** |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+각 사건의 판결문 원문 링크는 게임 화면의 ‘판결문 보기’에서 확인할 수 있습니다.
 
-## Expanding the Oxlint configuration
+## 개발
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # 개발 서버
+npm run build    # 타입 검사(tsc -b) + 프로덕션 빌드
+npm run preview  # 빌드 결과 미리보기
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+콘텐츠는 `src/data/cases.ts`, 판사 유형 판정은 `src/data/judges.ts`에 있습니다.
+
+## 고지
+
+본 콘텐츠는 실제 대법원 판례를 일반인이 이해하기 쉽게 각색한 체험용 게임이며, 개별 사건의 법률적 판단과는 다를 수 있습니다.
+
+---
+
+만든 사람: 김종엽 변호사 · [홈페이지 / 법률상담](https://kimjongyeop-law.vercel.app/) · [유튜브 · 김종엽 변호사의 AI로펌](https://www.youtube.com/channel/UCt6xTVYvavZEbFdxDLAVP_Q)
