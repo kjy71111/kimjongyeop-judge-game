@@ -32,11 +32,7 @@ export default function App() {
   const [phase, setPhase] = useState<Phase>('start');
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<(Verdict | undefined)[]>([]);
-  const [best, setBest] = useState<number | null>(null);
-
-  useEffect(() => {
-    setBest(loadBest());
-  }, []);
+  const [best, setBest] = useState<number | null>(() => loadBest());
 
   const scrollTop = () => {
     window.scrollTo({ top: 0, behavior: 'auto' });
