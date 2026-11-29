@@ -1,0 +1,93 @@
+import { Kicker, PrimaryButton, Shell } from './ui';
+import { TOTAL } from '../data/cases';
+
+type Props = {
+  onStart: () => void;
+  best: number | null;
+};
+
+const STEPS = [
+  { n: '01', title: '사건 읽기', body: '실제 대법원 판결을 쉬운 말로 각색한 5개 사건' },
+  { n: '02', title: '선고하기', body: '검사와 피고인의 주장을 보고 유죄·무죄 선택' },
+  { n: '03', title: '판결 공개', body: '1·2심과 대법원의 결론, 그리고 이유까지' },
+];
+
+export function StartScreen({ onStart, best }: Props) {
+  return (
+    <Shell>
+      <header className="flex items-center justify-between">
+        <Kicker>Supreme Court Simulator</Kicker>
+        <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10.5px] text-cream-200/55">
+          3분 · {TOTAL}개 사건
+        </span>
+      </header>
+
+      <div className="flex flex-1 flex-col justify-center py-10">
+        <div className="animate-rise">
+          <div className="mb-7 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-gold-500/30 bg-gold-500/10 text-[26px] shadow-[0_0_40px_-12px_rgba(201,162,39,0.7)]">
+            <span aria-hidden>⚖️</span>
+          </div>
+
+          <h1 className="font-serif text-[34px] leading-[1.22] font-bold tracking-[-0.02em] text-cream-50">
+            당신이{' '}
+            <span className="relative text-gold-400">
+              판사
+              <span
+                aria-hidden
+                className="absolute inset-x-0 -bottom-1 h-[3px] rounded-full bg-gold-500/45"
+              />
+            </span>
+            라면?
+          </h1>
+
+          <p className="mt-5 text-[14.5px] leading-relaxed text-cream-200/80">
+            실제 대법원 반전 판례 {TOTAL}선 · 3분 법정 체험
+          </p>
+        </div>
+
+        <div
+          className="animate-rise mt-9 rounded-3xl border border-white/10 bg-white/[0.045] p-6 backdrop-blur-sm"
+          style={{ animationDelay: '80ms' }}
+        >
+          <p className="text-[14.5px] leading-[1.75] text-cream-100">
+            {TOTAL}개의 사건을 읽고 유죄·무죄를 선고해 보세요.
+            <br />
+            실제 대법원 판결과 얼마나 일치할까요?
+          </p>
+
+          <ol className="mt-6 space-y-3.5 border-t border-white/10 pt-5">
+            {STEPS.map((s) => (
+              <li key={s.n} className="flex gap-3.5">
+                <span className="mt-0.5 font-serif text-[12px] font-bold text-gold-500/90">
+                  {s.n}
+                </span>
+                <span>
+                  <span className="block text-[13.5px] font-semibold text-cream-50">
+                    {s.title}
+                  </span>
+                  <span className="mt-0.5 block text-[12.5px] leading-relaxed text-cream-200/60">
+                    {s.body}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      <div className="animate-fade space-y-3" style={{ animationDelay: '160ms' }}>
+        {best !== null && (
+          <p className="text-center text-[12px] text-gold-300/80">
+            내 최고 기록 · {TOTAL}건 중 <strong className="font-semibold text-gold-300">{best}건</strong> 일치
+          </p>
+        )}
+        <PrimaryButton onClick={onStart}>
+          개정하기 <span className="text-[12.5px] font-medium opacity-70">(게임 시작)</span>
+        </PrimaryButton>
+        <p className="text-center text-[11.5px] leading-relaxed text-cream-200/40">
+          정답을 맞히는 게임이 아닙니다. 지금 드는 생각대로 판결해 보세요.
+        </p>
+      </div>
+    </Shell>
+  );
+}
