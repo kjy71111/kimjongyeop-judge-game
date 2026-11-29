@@ -73,7 +73,7 @@ export function PrimaryButton({
       onClick={onClick}
       className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-b from-gold-300 to-gold-500 px-6 py-4 text-[15.5px] font-bold text-navy-950 shadow-[0_14px_34px_-14px_rgba(201,162,39,0.85)] transition active:translate-y-[1px] active:shadow-[0_6px_18px_-10px_rgba(201,162,39,0.8)]"
     >
-      <span className="relative">{children}</span>
+      <span className="relative inline-flex items-center gap-2">{children}</span>
       <span
         aria-hidden
         className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/45 to-transparent transition-transform duration-700 group-hover:translate-x-full"

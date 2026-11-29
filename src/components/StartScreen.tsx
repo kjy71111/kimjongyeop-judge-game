@@ -15,7 +15,7 @@ const STEPS = [
 export function StartScreen({ onStart, best }: Props) {
   return (
     <Shell>
-      <div className="flex flex-1 flex-col gap-6 py-2 sm:justify-center sm:gap-9 sm:py-8">
+      <div className="my-auto flex flex-col gap-6 py-2 sm:gap-9 sm:py-6">
         <header className="flex items-center justify-between">
           <Kicker>Supreme Court Simulator</Kicker>
           <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10.5px] text-cream-200/55">
