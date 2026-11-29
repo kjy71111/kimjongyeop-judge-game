@@ -22,7 +22,7 @@ export function StartScreen({ onStart, best }: Props) {
         </span>
       </header>
 
-      <div className="flex flex-1 flex-col justify-center py-4">
+      <div className="flex flex-1 flex-col py-4 sm:justify-center sm:gap-8 sm:py-8">
         <div className="animate-rise">
           <div className="mb-7 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-gold-500/30 bg-gold-500/10 text-[26px] shadow-[0_0_40px_-12px_rgba(201,162,39,0.7)]">
             <span aria-hidden>⚖️</span>
@@ -46,7 +46,7 @@ export function StartScreen({ onStart, best }: Props) {
         </div>
 
         <div
-          className="animate-rise mt-6 rounded-3xl border border-white/10 bg-white/[0.045] p-5 backdrop-blur-sm sm:p-6"
+          className="animate-rise mt-6 rounded-3xl border border-white/10 bg-white/[0.045] p-5 backdrop-blur-sm sm:mt-0 sm:p-6"
           style={{ animationDelay: '80ms' }}
         >
           <p className="text-[14.5px] leading-[1.75] text-cream-100">
@@ -73,20 +73,20 @@ export function StartScreen({ onStart, best }: Props) {
             ))}
           </ol>
         </div>
-      </div>
 
-      <div className="animate-fade space-y-3" style={{ animationDelay: '160ms' }}>
-        {best !== null && (
-          <p className="text-center text-[12px] text-gold-300/80">
-            내 최고 기록 · {TOTAL}건 중 <strong className="font-semibold text-gold-300">{best}건</strong> 일치
+        <div className="animate-fade mt-6 space-y-3 sm:mt-0" style={{ animationDelay: '160ms' }}>
+          {best !== null && (
+            <p className="text-center text-[12px] text-gold-300/80">
+              내 최고 기록 · {TOTAL}건 중 <strong className="font-semibold text-gold-300">{best}건</strong> 일치
+            </p>
+          )}
+          <PrimaryButton onClick={onStart}>
+            개정하기 <span className="text-[12.5px] font-medium opacity-70">(게임 시작)</span>
+          </PrimaryButton>
+          <p className="text-center text-[11.5px] leading-relaxed text-cream-200/40">
+            정답을 맞히는 게임이 아닙니다. 지금 드는 생각대로 판결해 보세요.
           </p>
-        )}
-        <PrimaryButton onClick={onStart}>
-          개정하기 <span className="text-[12.5px] font-medium opacity-70">(게임 시작)</span>
-        </PrimaryButton>
-        <p className="text-center text-[11.5px] leading-relaxed text-cream-200/40">
-          정답을 맞히는 게임이 아닙니다. 지금 드는 생각대로 판결해 보세요.
-        </p>
+        </div>
       </div>
     </Shell>
   );
