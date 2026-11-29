@@ -177,8 +177,8 @@ export const CASES: CaseRecord[] = [
       caseNo: '2024도3061',
       decidedAt: '2024. 8. 1.',
       court: '대법원',
-      label: 'LBOX 판례',
-      url: 'https://lbox.kr/case/%EB%8C%80%EB%B2%95%EC%9B%90/2024%EB%8F%843061',
+      label: '국가법령정보센터',
+      url: 'https://www.law.go.kr/LSW/precInfoP.do?precSeq=241379',
     },
   },
   {
