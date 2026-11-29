@@ -15,16 +15,16 @@ const STEPS = [
 export function StartScreen({ onStart, best }: Props) {
   return (
     <Shell>
-      <header className="flex items-center justify-between">
-        <Kicker>Supreme Court Simulator</Kicker>
-        <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10.5px] text-cream-200/55">
-          3분 · {TOTAL}개 사건
-        </span>
-      </header>
+      <div className="flex flex-1 flex-col gap-6 py-2 sm:justify-center sm:gap-9 sm:py-8">
+        <header className="flex items-center justify-between">
+          <Kicker>Supreme Court Simulator</Kicker>
+          <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10.5px] text-cream-200/55">
+            3분 · {TOTAL}개 사건
+          </span>
+        </header>
 
-      <div className="flex flex-1 flex-col py-4 sm:justify-center sm:gap-8 sm:py-8">
         <div className="animate-rise">
-          <div className="mb-7 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-gold-500/30 bg-gold-500/10 text-[26px] shadow-[0_0_40px_-12px_rgba(201,162,39,0.7)]">
+          <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-gold-500/30 bg-gold-500/10 text-[26px] shadow-[0_0_40px_-12px_rgba(201,162,39,0.7)]">
             <span aria-hidden>⚖️</span>
           </div>
 
@@ -40,13 +40,13 @@ export function StartScreen({ onStart, best }: Props) {
             라면?
           </h1>
 
-          <p className="mt-5 text-[14.5px] leading-relaxed text-cream-200/80">
+          <p className="mt-4 text-[14.5px] leading-relaxed text-cream-200/80">
             실제 대법원 반전 판례 {TOTAL}선 · 3분 법정 체험
           </p>
         </div>
 
         <div
-          className="animate-rise mt-6 rounded-3xl border border-white/10 bg-white/[0.045] p-5 backdrop-blur-sm sm:mt-0 sm:p-6"
+          className="animate-rise rounded-3xl border border-white/10 bg-white/[0.045] p-5 backdrop-blur-sm sm:p-6"
           style={{ animationDelay: '80ms' }}
         >
           <p className="text-[14.5px] leading-[1.75] text-cream-100">
@@ -74,10 +74,11 @@ export function StartScreen({ onStart, best }: Props) {
           </ol>
         </div>
 
-        <div className="animate-fade mt-6 space-y-3 sm:mt-0" style={{ animationDelay: '160ms' }}>
+        <div className="animate-fade space-y-3" style={{ animationDelay: '160ms' }}>
           {best !== null && (
             <p className="text-center text-[12px] text-gold-300/80">
-              내 최고 기록 · {TOTAL}건 중 <strong className="font-semibold text-gold-300">{best}건</strong> 일치
+              내 최고 기록 · {TOTAL}건 중{' '}
+              <strong className="font-semibold text-gold-300">{best}건</strong> 일치
             </p>
           )}
           <PrimaryButton onClick={onStart}>
