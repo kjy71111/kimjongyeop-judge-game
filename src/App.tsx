@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { GuideModal } from './components/GuideModal';
 import { StartScreen } from './components/StartScreen';
 import { RoundScreen } from './components/RoundScreen';
 import { RevealScreen } from './components/RevealScreen';
@@ -47,6 +48,8 @@ export default function App() {
   const [best, setBest] = useState<number | null>(() => loadBest());
   const [caseStats, setCaseStats] = useState<Record<number, CaseStat>>({});
   const [pendingRun, setPendingRun] = useState<Promise<void> | null>(null);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const openGuide = () => setGuideOpen(true);
 
   const hash = useHashRoute();
   const isStats = /^#\/?stats\b/.test(hash);
@@ -107,6 +110,8 @@ export default function App() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      /* 안내 모달이 열려 있으면 게임 단축키는 쉬게 둡니다 */
+      if (guideOpen) return;
       const el = e.target as HTMLElement | null;
       if (el && (el.tagName === 'BUTTON' || el.tagName === 'A' || el.tagName === 'INPUT')) return;
       if (phase === 'start' && (e.key === 'Enter' || e.key === ' ')) {
@@ -130,29 +135,49 @@ export default function App() {
 
   if (isStats) return <StatsPage />;
 
-  if (phase === 'start') return <StartScreen onStart={start} best={best} />;
-
-  if (phase === 'result') {
-    const finalAnswers = answers.filter((a): a is Verdict => a !== undefined);
-    return <ResultScreen answers={finalAnswers} onRestart={restart} ready={pendingRun} />;
-  }
-
   const current = CASES[index];
-
-  if (phase === 'round') {
-    return <RoundScreen key={current.id} data={current} index={index} onVerdict={verdict} />;
-  }
-
   const choice = answers[index];
-  if (!choice) return <RoundScreen key={current.id} data={current} index={index} onVerdict={verdict} />;
+  let screen: ReactNode;
+
+  if (phase === 'start') {
+    screen = <StartScreen onStart={start} best={best} onGuide={openGuide} />;
+  } else if (phase === 'result') {
+    const finalAnswers = answers.filter((a): a is Verdict => a !== undefined);
+    screen = (
+      <ResultScreen
+        answers={finalAnswers}
+        onRestart={restart}
+        ready={pendingRun}
+        onGuide={openGuide}
+      />
+    );
+  } else if (phase === 'round' || !choice) {
+    screen = (
+      <RoundScreen
+        key={current.id}
+        data={current}
+        index={index}
+        onVerdict={verdict}
+        onGuide={openGuide}
+      />
+    );
+  } else {
+    screen = (
+      <RevealScreen
+        data={current}
+        index={index}
+        choice={choice}
+        stat={caseStats[current.id]}
+        onNext={next}
+        onGuide={openGuide}
+      />
+    );
+  }
 
   return (
-    <RevealScreen
-      data={current}
-      index={index}
-      choice={choice}
-      stat={caseStats[current.id]}
-      onNext={next}
-    />
+    <>
+      {screen}
+      <GuideModal open={guideOpen} onClose={() => setGuideOpen(false)} />
+    </>
   );
 }

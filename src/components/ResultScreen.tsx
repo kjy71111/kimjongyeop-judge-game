@@ -3,15 +3,17 @@ import { CASES, SITE, TOTAL, type Verdict } from '../data/cases';
 import { matchRate, pickJudgeType } from '../data/judges';
 import { count, fetchStats, pct, type Stats } from '../lib/stats';
 import { GhostButton, Kicker, PrimaryButton, Shell, SplitBar } from './ui';
+import { ClueBoardCard, CreatorCredit, GuideButton, SiteNav } from './SiteLinks';
 
 type Props = {
   answers: Verdict[];
   onRestart: () => void;
+  onGuide: () => void;
   /** 완주 기록(recordRun)이 끝날 때까지 기다렸다가 통계를 읽습니다. */
   ready?: Promise<unknown> | null;
 };
 
-export function ResultScreen({ answers, onRestart, ready }: Props) {
+export function ResultScreen({ answers, onRestart, ready, onGuide }: Props) {
   const correct = useMemo(
     () => answers.filter((a, i) => a === CASES[i].answer).length,
     [answers],
@@ -90,8 +92,11 @@ export function ResultScreen({ answers, onRestart, ready }: Props) {
     <Shell>
       <header className="flex items-center justify-between gap-2">
         <Kicker>Final Verdict</Kicker>
-        <span className="shrink-0 rounded-full border border-white/10 px-2.5 py-1 text-[10.5px] text-cream-200/55">
-          {TOTAL}개 사건 완료
+        <span className="flex items-center gap-1.5">
+          <GuideButton onClick={onGuide} />
+          <span className="shrink-0 rounded-full border border-white/10 px-2.5 py-1 text-[10.5px] text-cream-200/55">
+            {TOTAL}개 사건 완료
+          </span>
         </span>
       </header>
 
@@ -279,40 +284,15 @@ export function ResultScreen({ answers, onRestart, ready }: Props) {
         </GhostButton>
       </div>
 
-      <nav aria-label="더 알아보기" className="mt-7 space-y-2">
-        <a
-          href={SITE.lawyerSiteUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-[12.5px] text-cream-100/85 transition hover:border-gold-500/30 hover:bg-white/[0.06]"
-        >
-          <span className="flex items-center gap-2">
-            <span aria-hidden>🏛️</span>
-            {SITE.lawyerSiteLabel}
-          </span>
-          <span aria-hidden className="text-cream-200/35">
-            ↗
-          </span>
-        </a>
-        <a
-          href={SITE.youtubeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-[12.5px] text-cream-100/85 transition hover:border-gold-500/30 hover:bg-white/[0.06]"
-        >
-          <span className="flex items-center gap-2">
-            <span aria-hidden>▶️</span>
-            {SITE.youtubeLabel}
-          </span>
-          <span aria-hidden className="text-cream-200/35">
-            ↗
-          </span>
-        </a>
-      </nav>
+      <div className="mt-7 space-y-2">
+        <ClueBoardCard />
+        <SiteNav />
+      </div>
 
-      <p className="mt-6 border-t border-white/8 pt-4 text-[10.5px] leading-[1.7] text-cream-200/40">
-        {SITE.disclaimer}
-      </p>
+      <div className="mt-6 border-t border-white/8 pt-4">
+        <p className="text-[10.5px] leading-[1.7] text-cream-200/40">{SITE.disclaimer}</p>
+        <CreatorCredit className="mt-3" />
+      </div>
 
       <p className="mt-3 text-center">
         <a

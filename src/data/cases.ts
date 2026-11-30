@@ -223,10 +223,16 @@ export const CASES: CaseRecord[] = [
 export const TOTAL = CASES.length;
 
 export const SITE = {
+  /** 앱 전체에 표기하는 제작자 명의(소속 표기는 넣지 않습니다) */
+  maker: '제작: 김종엽 변호사',
   lawyerSiteLabel: '김종엽 변호사 홈페이지 / 법률상담',
   lawyerSiteUrl: 'https://kimjongyeop-law.vercel.app/',
-  youtubeLabel: '유튜브 · 김종엽 변호사의 AI로펌',
+  youtubeLabel: '유튜브 · 로툰 | 판례를 그리다',
   youtubeUrl: 'https://www.youtube.com/channel/UCt6xTVYvavZEbFdxDLAVP_Q',
+  clueBoardLabel: '이의 있음! 법정 추리 보드',
+  clueBoardTagline: '법정 단서를 모아 범인을 찾는 새 게임 · 무료',
+  clueBoardUrl: 'https://kimjongyeop-courtroom-clue.vercel.app/',
+  guidePdfUrl: '/guide.pdf',
   disclaimer:
     '※ 본 콘텐츠는 실제 대법원 판례를 일반인이 이해하기 쉽게 각색한 체험용 게임이며, 개별 사건의 법률적 판단과는 다를 수 있습니다.',
 };

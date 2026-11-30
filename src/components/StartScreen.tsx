@@ -1,9 +1,11 @@
+import { ClueBoardCard, CreatorCredit, GuideButton, SiteNav } from './SiteLinks';
 import { Kicker, PrimaryButton, Shell } from './ui';
-import { TOTAL } from '../data/cases';
+import { SITE, TOTAL } from '../data/cases';
 
 type Props = {
   onStart: () => void;
   best: number | null;
+  onGuide: () => void;
 };
 
 const STEPS = [
@@ -12,13 +14,13 @@ const STEPS = [
   { n: '03', title: '판결 공개', body: '1·2심과 대법원의 결론, 그리고 이유까지' },
 ];
 
-export function StartScreen({ onStart, best }: Props) {
+export function StartScreen({ onStart, best, onGuide }: Props) {
   return (
     <Shell>
       <div className="my-auto flex flex-col gap-6 py-2 sm:gap-9 sm:py-6">
-        <header className="flex items-center justify-between">
+        <header className="flex items-center justify-between gap-2">
           <Kicker>Supreme Court Simulator</Kicker>
-          <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10.5px] text-cream-200/55">
+          <span className="shrink-0 rounded-full border border-white/10 px-2.5 py-1 text-[10.5px] text-cream-200/55">
             3분 · {TOTAL}개 사건
           </span>
         </header>
@@ -43,6 +45,17 @@ export function StartScreen({ onStart, best }: Props) {
           <p className="mt-4 text-[14.5px] leading-relaxed text-cream-200/80">
             실제 대법원 반전 판례 {TOTAL}선 · 3분 법정 체험
           </p>
+
+          <div className="mt-3.5 flex items-center gap-2">
+            <GuideButton onClick={onGuide} />
+            <a
+              href={SITE.guidePdfUrl}
+              download="당신이판사라면_게임설명서.pdf"
+              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-2.5 py-1 text-[10.5px] font-medium text-cream-200/65 transition hover:border-gold-500/40 hover:bg-white/[0.08] hover:text-gold-200"
+            >
+              <span aria-hidden>📄</span> 2쪽 설명서(PDF)
+            </a>
+          </div>
         </div>
 
         <div
@@ -87,6 +100,12 @@ export function StartScreen({ onStart, best }: Props) {
           <p className="text-center text-[11.5px] leading-relaxed text-cream-200/40">
             정답을 맞히는 게임이 아닙니다. 지금 드는 생각대로 판결해 보세요.
           </p>
+        </div>
+
+        <div className="animate-fade space-y-2.5" style={{ animationDelay: '220ms' }}>
+          <ClueBoardCard />
+          <SiteNav />
+          <CreatorCredit className="pt-1" />
         </div>
       </div>
     </Shell>

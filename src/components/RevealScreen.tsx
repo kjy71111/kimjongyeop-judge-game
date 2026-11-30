@@ -2,6 +2,7 @@ import type { CaseRecord, Verdict } from '../data/cases';
 import { TOTAL } from '../data/cases';
 import type { CaseStat } from '../lib/stats';
 import { count, pct } from '../lib/stats';
+import { GuideButton } from './SiteLinks';
 import { Kicker, PrimaryButton, Shell, SplitBar, VerdictChip } from './ui';
 
 type Props = {
@@ -10,6 +11,7 @@ type Props = {
   choice: Verdict;
   stat?: CaseStat | null;
   onNext: () => void;
+  onGuide: () => void;
 };
 
 const toneText = {
@@ -24,7 +26,7 @@ const toneDot = {
   mixed: 'bg-gold-500 ring-gold-500/25',
 } as const;
 
-export function RevealScreen({ data, index, choice, stat, onNext }: Props) {
+export function RevealScreen({ data, index, choice, stat, onNext, onGuide }: Props) {
   const matched = choice === data.answer;
   const isLast = index === TOTAL - 1;
 
@@ -39,16 +41,19 @@ export function RevealScreen({ data, index, choice, stat, onNext }: Props) {
         <Kicker>
           사건 {index + 1} / {TOTAL} · 판결 공개
         </Kicker>
-        <span
-          className={[
-            'animate-pop inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold',
-            matched
-              ? 'border-gold-400/60 bg-gold-400/15 text-gold-300'
-              : 'border-guilty-500/50 bg-guilty-500/15 text-[#f0aab6]',
-          ].join(' ')}
-        >
-          <span aria-hidden>{matched ? '✓' : '↺'}</span>
-          {matched ? '일치' : '반전'}
+        <span className="flex shrink-0 items-center gap-1.5">
+          <GuideButton onClick={onGuide} label="안내" />
+          <span
+            className={[
+              'animate-pop inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold',
+              matched
+                ? 'border-gold-400/60 bg-gold-400/15 text-gold-300'
+                : 'border-guilty-500/50 bg-guilty-500/15 text-[#f0aab6]',
+            ].join(' ')}
+          >
+            <span aria-hidden>{matched ? '✓' : '↺'}</span>
+            {matched ? '일치' : '반전'}
+          </span>
         </span>
       </header>
 

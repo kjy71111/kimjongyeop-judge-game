@@ -1,14 +1,16 @@
 import type { CaseRecord, Verdict } from '../data/cases';
 import { TOTAL } from '../data/cases';
+import { GuideButton } from './SiteLinks';
 import { Kicker, Shell } from './ui';
 
 type Props = {
   data: CaseRecord;
   index: number;
   onVerdict: (v: Verdict) => void;
+  onGuide: () => void;
 };
 
-export function RoundScreen({ data, index, onVerdict }: Props) {
+export function RoundScreen({ data, index, onVerdict, onGuide }: Props) {
   const progress = ((index + 1) / TOTAL) * 100;
 
   return (
@@ -18,8 +20,11 @@ export function RoundScreen({ data, index, onVerdict }: Props) {
           <Kicker>
             사건 {index + 1} / {TOTAL}
           </Kicker>
-          <span className="shrink-0 rounded-full border border-gold-500/25 bg-gold-500/10 px-2.5 py-1 text-[10.5px] font-medium text-gold-300">
-            {data.tag}
+          <span className="flex shrink-0 items-center gap-1.5">
+            <GuideButton onClick={onGuide} label="안내" />
+            <span className="rounded-full border border-gold-500/25 bg-gold-500/10 px-2.5 py-1 text-[10.5px] font-medium text-gold-300">
+              {data.tag}
+            </span>
           </span>
         </div>
         <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
