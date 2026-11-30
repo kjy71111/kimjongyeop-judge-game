@@ -135,7 +135,7 @@ export function GuideModal({ open, onClose }: { open: boolean; onClose: () => vo
           </p>
         </section>
 
-        <div className="sticky bottom-0 -mx-5 mt-4 space-y-2.5 border-t border-white/10 bg-navy-900/95 px-5 pt-3 pb-1 backdrop-blur sm:-mx-6 sm:px-6">
+        <div className="sticky bottom-0 -mx-5 mt-4 space-y-2.5 border-t border-white/10 bg-navy-900 px-5 pt-3 pb-1 sm:-mx-6 sm:px-6">
           <a
             href={SITE.guidePdfUrl}
             download="당신이판사라면_게임설명서.pdf"
