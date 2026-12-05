@@ -139,6 +139,7 @@ export function GuideModal({ open, onClose }: { open: boolean; onClose: () => vo
           <a
             href={SITE.guidePdfUrl}
             download="당신이판사라면_게임설명서.pdf"
+            data-stats-hit="pdf"
             className="flex w-full items-center justify-center gap-2 rounded-2xl border border-gold-400/45 bg-gold-500/[0.14] px-5 py-3.5 text-[14px] font-bold text-gold-200 transition hover:border-gold-300/70 hover:bg-gold-500/[0.2] active:translate-y-[1px]"
           >
             <span aria-hidden>📄</span> PDF 설명서 받기

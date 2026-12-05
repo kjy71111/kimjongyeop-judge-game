@@ -106,6 +106,36 @@ export function parseStats(raw: unknown): Stats | null {
   };
 }
 
+/* ── 공용 집계(모든 프로그램 공통 표)에서 이 게임의 PDF 내려받기 횟수만 읽어 옵니다.
+   방문은 이 게임이 이미 judge_game_track_visit 으로 따로 세고 있습니다. */
+const SITE_STATS_URL = 'https://emgsfdnnuzbyoknpthmi.supabase.co';
+const SITE_STATS_KEY = 'sb_publishable_dz0a1MCu6fh5H7N1RyllEw_um8ZZuYh';
+
+function siteStatOf(site: string, kind: string): Promise<number | null> {
+  return fetch(`${SITE_STATS_URL}/rest/v1/rpc/site_stats`, {
+    method: 'POST',
+    headers: {
+      apikey: SITE_STATS_KEY,
+      Authorization: `Bearer ${SITE_STATS_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ p_site: site }),
+  })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data: unknown) => {
+      if (!data || typeof data !== 'object') return null;
+      const total = (data as { total?: Record<string, unknown> }).total;
+      const n = total ? Number(total[kind]) : 0;
+      return Number.isFinite(n) ? n : 0;
+    })
+    .catch(() => null);
+}
+
+/** 이 게임 설명서(PDF)를 내려받은 횟수 — 공용 집계에서 가져옵니다. */
+export async function fetchPdfDownloads(): Promise<number | null> {
+  return siteStatOf('judge', 'pdf');
+}
+
 let visitSent = false;
 
 /** 시작 화면이 열릴 때 브라우저 세션당 한 번만 접속을 셉니다. */

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CASES } from '../data/cases';
-import { count, fetchStats, pct, type Stats } from '../lib/stats';
+import { count, fetchPdfDownloads, fetchStats, pct, type Stats } from '../lib/stats';
 import { Kicker, Shell, SplitBar, VerdictBar } from './ui';
 
 const REFRESH_MS = 30_000;
@@ -59,12 +59,23 @@ export function StatsPage() {
   const [loading, setLoading] = useState(true);
   const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [pdfDownloads, setPdfDownloads] = useState<number | null>(null);
 
   const load = useCallback(async () => {
     const s = await fetchStats();
     setStats(s);
     setUpdatedAt(new Date());
     setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    let alive = true;
+    void fetchPdfDownloads().then((n) => {
+      if (alive) setPdfDownloads(n);
+    });
+    return () => {
+      alive = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -135,6 +146,12 @@ export function StatsPage() {
             <Kpi label="총 접속" value={count(stats.totalVisits)} unit="회" hint="시작 화면이 열린 횟수" accent />
             <Kpi label="오늘 접속" value={count(stats.todayVisits)} unit="회" hint="한국 시간 기준 오늘" />
             <Kpi label="끝까지 푼 사람" value={count(stats.completedRuns)} unit="명" hint={`총 풀이 ${count(totalCaseAttempts)}건`} />
+            <Kpi
+              label="PDF 설명서 내려받기"
+              value={pdfDownloads === null ? '—' : count(pdfDownloads)}
+              unit="회"
+              hint="설명서(PDF) 단추를 누른 횟수"
+            />
             <Kpi
               label="전체 평균 정답률"
               value={String(pct(overallRate))}

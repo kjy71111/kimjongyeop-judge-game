@@ -51,6 +51,7 @@ export function StartScreen({ onStart, best, onGuide }: Props) {
             <a
               href={SITE.guidePdfUrl}
               download="당신이판사라면_게임설명서.pdf"
+              data-stats-hit="pdf"
               className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-2.5 py-1 text-[10.5px] font-medium text-cream-200/65 transition hover:border-gold-500/40 hover:bg-white/[0.08] hover:text-gold-200"
             >
               <span aria-hidden>📄</span> 2쪽 설명서(PDF)
