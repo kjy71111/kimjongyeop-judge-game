@@ -232,6 +232,10 @@ export const SITE = {
   clueBoardLabel: '이의 있음! 법정 추리 보드',
   clueBoardTagline: '법정 단서를 모아 범인을 찾는 새 게임 · 무료',
   clueBoardUrl: 'https://kimjongyeop-courtroom-clue.vercel.app/',
+  noteLabel: '김사부 노트 · 새로 나온 개인 메모장',
+  noteUrl: 'https://kimsabu-note.vercel.app/',
+  programsLabel: '전체 프로그램 11가지',
+  programsUrl: 'https://kimjongyeop-law.vercel.app/programs',
   guidePdfUrl: '/guide.pdf',
   disclaimer:
     '※ 본 콘텐츠는 실제 대법원 판례를 일반인이 이해하기 쉽게 각색한 체험용 게임이며, 개별 사건의 법률적 판단과는 다를 수 있습니다.',

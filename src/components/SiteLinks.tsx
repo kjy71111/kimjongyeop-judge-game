@@ -68,6 +68,15 @@ export function SiteNav({ className = '' }: { className?: string }) {
           ↗
         </span>
       </a>
+      <a href={SITE.noteUrl} target="_blank" rel="noopener noreferrer" className={rowClass}>
+        <span className="flex items-center gap-2">
+          <span aria-hidden>📝</span>
+          {SITE.noteLabel}
+        </span>
+        <span aria-hidden className="text-cream-200/35">
+          ↗
+        </span>
+      </a>
     </nav>
   );
 }
@@ -82,6 +91,14 @@ export function CreatorCredit({ className = '' }: { className?: string }) {
       ].join(' ')}
     >
       {SITE.maker}
+      <a
+        href={SITE.programsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="ml-2 font-normal tracking-normal text-cream-300/45 underline decoration-dotted underline-offset-2 transition hover:text-gold-200"
+      >
+        {SITE.programsLabel}
+      </a>
     </p>
   );
 }
